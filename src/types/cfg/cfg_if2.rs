@@ -1,12 +1,9 @@
-use serde;
-use serde::Deserialize;
-use serde::Serialize;
 use serde_repr::Deserialize_repr;
 use serde_repr::Serialize_repr;
 
-use crate::structures::none_function;
+use crate::types::none_function;
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct If2 {
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -32,7 +29,7 @@ pub struct If2 {
     pub ntp: Option<Ntp>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Sync {
     /// WLED notifier default port
@@ -56,7 +53,7 @@ pub struct Sync {
     pub send: Option<Send>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Recv {
     /// apply brightness from incoming notifications
@@ -90,7 +87,7 @@ pub struct Recv {
     pub sb: Option<bool>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Send {
     /// send notification if change via UI or HTTP API
@@ -130,7 +127,7 @@ pub struct Send {
     pub ret: Option<u8>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Nodes {
     /// node List Enabled
@@ -144,7 +141,7 @@ pub struct Nodes {
     pub bcast: Option<bool>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Live {
     /// receive UDP realtime
@@ -195,7 +192,7 @@ pub struct Live {
 }
 
 /// Dmx setting found in 'cfg. ...live.dmx', not the root 'cfg.dmx'
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LiveDmx {
     /// settings for E1.31 (sACN) protocol (only DMX_MODE_MULTIPLE_* can span over consecutive universes)
@@ -229,7 +226,7 @@ pub struct LiveDmx {
     pub mode: Option<DmxMode>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Va {
     /// enable device discovery by Amazon Echo
@@ -248,7 +245,7 @@ pub struct Va {
     pub p: Option<u8>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Mqtt {
     /// MQTT enabled?
@@ -292,7 +289,7 @@ pub struct Mqtt {
     pub topics: Option<Topics>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Topics {
     /// main MQTT topic (individual per device, default is wled/mac)
@@ -306,7 +303,7 @@ pub struct Topics {
     pub group: Option<String>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Hue {
     /// poll hue bridge for light state
@@ -335,7 +332,7 @@ pub struct Hue {
     pub ip: Option<[u8; 4]>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Recv2 {
     /// hue Apply On Off
@@ -354,7 +351,7 @@ pub struct Recv2 {
     pub col: Option<bool>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Ntp {
     /// get internet time. Only required if you use clock overlays or time-activated macros

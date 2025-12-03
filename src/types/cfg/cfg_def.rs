@@ -1,11 +1,7 @@
-use serde;
-use serde::Deserialize;
-use serde::Serialize;
-
-use crate::structures::none_function;
+use crate::types::none_function;
 
 /// defaults
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Def {
     /// save preset to load after power-up

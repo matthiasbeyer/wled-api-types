@@ -1,12 +1,9 @@
-use serde;
-use serde::Deserialize;
-use serde::Serialize;
 use serde_repr::Deserialize_repr;
 use serde_repr::Serialize_repr;
 
-use crate::structures::none_function;
+use crate::types::none_function;
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Light {
     /// % of brightness to set (to limit power, if you set it to 50 and set bri to 255, actual brightness will be 127)
@@ -42,7 +39,7 @@ pub struct Light {
 }
 
 /// gamma correction shit, tired of documenting speghetti
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Gc {
     /// see struct documentation
@@ -62,7 +59,7 @@ pub struct Gc {
 }
 
 /// transition stuff, tired of documenting speghetti
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Tr {
     /// see struct documentation
@@ -87,7 +84,7 @@ pub struct Tr {
 }
 
 /// night light stuff, tired of documenting speghetti
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Nl {
     /// see struct documentation

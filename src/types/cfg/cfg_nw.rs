@@ -1,10 +1,6 @@
-use serde;
-use serde::Deserialize;
-use serde::Serialize;
+use crate::types::none_function;
 
-use crate::structures::none_function;
-
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Nw {
     /// honestly no idea why this is a vector, WLED source only uses one element
@@ -13,7 +9,7 @@ pub struct Nw {
     pub ins: Option<Vec<In>>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct In {
     /// SSID of the network to connect to

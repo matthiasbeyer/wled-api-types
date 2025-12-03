@@ -1,12 +1,9 @@
-use serde;
-use serde::Deserialize;
-use serde::Serialize;
 use serde_repr::Deserialize_repr;
 use serde_repr::Serialize_repr;
 
-use crate::structures::none_function;
+use crate::types::none_function;
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Led {
     /// get total legth; no longer read as of WLED 14.0, but provided for compatibility on downgrade
@@ -65,7 +62,7 @@ pub struct Led {
     pub ins: Option<Vec<PhysicalWledBusInfo>>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PhysicalWledBusInfo {
     /// start ig?
@@ -121,7 +118,7 @@ pub struct PhysicalWledBusInfo {
     pub freq: Option<u16>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Matrix {
     /// fuck if I know (strip.panels in WLED source)
@@ -135,7 +132,7 @@ pub struct Matrix {
     pub panels: Option<Vec<Panel>>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Panel {
     /// starts at bottom?

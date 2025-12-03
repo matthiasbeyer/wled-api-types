@@ -1,13 +1,10 @@
-use serde;
-use serde::Deserialize;
-use serde::Serialize;
 use serde_repr::Deserialize_repr;
 use serde_repr::Serialize_repr;
 
-use crate::structures::none_function;
+use crate::types::none_function;
 
 /// Information about the access point that the ESP hosts when enabled, or when connecting to other AP fails
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Ap {
     /// SSID of local AP

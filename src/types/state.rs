@@ -1,11 +1,6 @@
-use serde;
-use serde::Deserialize;
-use serde::Serialize;
+use crate::types::none_function;
 
-use crate::errors::WledJsonApiError;
-use crate::structures::none_function;
-
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct State {
     /// On/Off state of the light
@@ -94,21 +89,7 @@ pub struct State {
     pub seg: Option<Vec<Seg>>,
 }
 
-impl TryInto<String> for &State {
-    type Error = WledJsonApiError;
-    fn try_into(self) -> Result<String, WledJsonApiError> {
-        serde_json::to_string(self).map_err(|e| WledJsonApiError::SerdeError(e))
-    }
-}
-
-impl TryFrom<&str> for State {
-    type Error = WledJsonApiError;
-    fn try_from(str_in: &str) -> Result<State, WledJsonApiError> {
-        serde_json::from_str(str_in).map_err(|e| WledJsonApiError::SerdeError(e))
-    }
-}
-
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Nl {
     /// Nightlight currently active
@@ -142,7 +123,7 @@ pub struct Nl {
     pub rem: Option<i16>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Udpn {
     /// Send WLED broadcast (UDP sync) packet on state change
@@ -171,7 +152,7 @@ pub struct Udpn {
     pub nn: Option<bool>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Seg {
     /// -1 to info.maxseg -1; Zero-indexed ID of the segment. May be omitted, in that case the ID will be inferred from the order of the segment objects in the seg array. -1 means apply to all selected segments
@@ -325,7 +306,7 @@ pub struct Seg {
     pub m12: Option<u8>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Playlist {
     /// Array of preset ID integers to be applied in this order.
@@ -352,19 +333,4 @@ pub struct Playlist {
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default = "none_function")]
     pub end: Option<u8>,
-}
-
-#[cfg(test)]
-mod tests {
-    use crate::structures::state::State;
-
-    #[test]
-    fn it_works() {
-        let s = r#"{"on":true,"bri":128,"transition":7,"ps":-1,"pl":-1,"nl":{"on":false,"dur":60,"mode":1,"tbri":0,"rem":-1},"udpn":{"send":false,"recv":true,"sgrp":1,"rgrp":1},"lor":0,"mainseg":0,"seg":[{"id":0,"start":0,"stop":6,"len":6,"grp":1,"spc":0,"of":0,"on":true,"frz":false,"bri":255,"cct":127,"set":0,"col":[[255,160,0],[0,0,0],[0,0,0]],"fx":0,"sx":128,"ix":128,"pal":0,"c1":128,"c2":128,"c3":16,"sel":true,"rev":false,"mi":false,"o1":false,"o2":false,"o3":false,"si":0,"m12":0}]}"#;
-        println!("og string: {:?}", s);
-        let a: &State = &State::try_from(s).unwrap();
-        println!("State object: {:?}", a);
-        let b: String = a.try_into().unwrap();
-        println!("converted object: {:?}", b);
-    }
 }

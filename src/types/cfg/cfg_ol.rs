@@ -1,11 +1,7 @@
-use serde;
-use serde::Deserialize;
-use serde::Serialize;
-
-use crate::structures::none_function;
+use crate::types::none_function;
 
 /// anolog clock stuff?
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Ol {
     /// 0: no overlay 1: analog clock 2: was single-digit clock 3: was cronixie

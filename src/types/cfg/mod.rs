@@ -1,23 +1,18 @@
-use serde;
-use serde::Deserialize;
-use serde::Serialize;
-
-use crate::errors::WledJsonApiError;
-use crate::structures::cfg::cfg_ap::Ap;
-use crate::structures::cfg::cfg_def::Def;
-use crate::structures::cfg::cfg_dmx::Dmx;
-use crate::structures::cfg::cfg_eth::Eth;
-use crate::structures::cfg::cfg_hw::Hw;
-use crate::structures::cfg::cfg_id::Id;
-use crate::structures::cfg::cfg_if2::If2;
-use crate::structures::cfg::cfg_light::Light;
-use crate::structures::cfg::cfg_nw::Nw;
-use crate::structures::cfg::cfg_ol::Ol;
-use crate::structures::cfg::cfg_ota::Ota;
-use crate::structures::cfg::cfg_remote::Remote;
-use crate::structures::cfg::cfg_timers::Timers;
-use crate::structures::cfg::cfg_wifi::Wifi;
-use crate::structures::none_function;
+use crate::types::cfg::cfg_ap::Ap;
+use crate::types::cfg::cfg_def::Def;
+use crate::types::cfg::cfg_dmx::Dmx;
+use crate::types::cfg::cfg_eth::Eth;
+use crate::types::cfg::cfg_hw::Hw;
+use crate::types::cfg::cfg_id::Id;
+use crate::types::cfg::cfg_if2::If2;
+use crate::types::cfg::cfg_light::Light;
+use crate::types::cfg::cfg_nw::Nw;
+use crate::types::cfg::cfg_ol::Ol;
+use crate::types::cfg::cfg_ota::Ota;
+use crate::types::cfg::cfg_remote::Remote;
+use crate::types::cfg::cfg_timers::Timers;
+use crate::types::cfg::cfg_wifi::Wifi;
+use crate::types::none_function;
 
 pub mod cfg_ap;
 pub mod cfg_def;
@@ -34,7 +29,7 @@ pub mod cfg_remote;
 pub mod cfg_timers;
 pub mod cfg_wifi;
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Cfg {
     /// Version of WLED ("1.0.2", for example is [1, 0, 2]) but WLED source only uses 2 indices :/
@@ -122,18 +117,4 @@ pub struct Cfg {
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default = "none_function")]
     pub um: Option<serde_json::Value>,
-}
-
-impl TryFrom<&str> for Cfg {
-    type Error = WledJsonApiError;
-    fn try_from(str_in: &str) -> Result<Cfg, WledJsonApiError> {
-        serde_json::from_str(str_in).map_err(|e| WledJsonApiError::SerdeError(e))
-    }
-}
-
-impl TryInto<String> for &Cfg {
-    type Error = WledJsonApiError;
-    fn try_into(self) -> Result<String, WledJsonApiError> {
-        serde_json::to_string(self).map_err(|e| WledJsonApiError::SerdeError(e))
-    }
 }

@@ -1,11 +1,8 @@
-use serde;
-use serde::Deserialize;
-use serde::Serialize;
 use serde_aux_ext::field_attributes::deserialize_option_bool_from_anything;
 
-use crate::structures::none_function;
+use crate::types::none_function;
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Timers {
     /// Countdown
@@ -19,7 +16,7 @@ pub struct Timers {
     pub ins: Option<Vec<Ins>>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Cntdwn {
     /// The time that the countdown is counting down towards.
@@ -35,7 +32,7 @@ pub struct Cntdwn {
 }
 
 /// You can figure this one out, its a date time
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Goal {
     #[serde(rename = "0")]
@@ -52,7 +49,7 @@ pub struct Goal {
     pub second: u8,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Ins {
     /// enabled?
@@ -88,7 +85,7 @@ pub struct Ins {
     pub end: Option<MonthDay>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct MonthDay {
     /// the month (actually 4 bits, but cope)

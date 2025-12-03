@@ -1,10 +1,6 @@
-use serde;
-use serde::Deserialize;
-use serde::Serialize;
+use crate::types::none_function;
 
-use crate::structures::none_function;
-
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Ota {
     /// prevents OTA firmware updates without password. ALWAYS enable if system exposed to any public networks

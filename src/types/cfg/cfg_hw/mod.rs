@@ -1,16 +1,13 @@
-use serde;
-use serde::Deserialize;
-use serde::Serialize;
 use serde_repr::Deserialize_repr;
 use serde_repr::Serialize_repr;
 
-use crate::structures::cfg::cfg_hw::cfg_hw_led::Led;
-use crate::structures::none_function;
+use crate::types::cfg::cfg_hw::cfg_hw_led::Led;
+use crate::types::none_function;
 
 pub mod cfg_hw_led;
 
 /// Hardware info
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Hw {
     /// Led info
@@ -50,7 +47,7 @@ pub struct Hw {
     pub if_field: Option<If>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Btn {
     /// just information about max number of buttons (not actually used)
@@ -79,7 +76,7 @@ pub struct Btn {
     pub mqtt: Option<bool>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Relay {
     /// pin for the relay
@@ -93,7 +90,7 @@ pub struct Relay {
     pub rev: Option<bool>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorOrderMap {
     /// Probably the start index?
@@ -117,7 +114,7 @@ pub struct ColorOrderMap {
     pub order: Option<u8>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ButtonMacros {
     /// preset to apply when button is pressed once, or default behaviour if 0.
@@ -139,7 +136,7 @@ pub struct ButtonMacros {
     pub macro_double_press: Option<u8>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Ir {
     /// Pin for this sensor. presumably fucking explodes if negative
@@ -159,7 +156,7 @@ pub struct Ir {
     pub sel: Option<bool>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct If {
     /// [i2c_sda pin, i2c_scl pin]
@@ -175,7 +172,7 @@ pub struct If {
     pub spi_pin: Option<[i8; 3]>,
 }
 
-#[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct In3 {
     /// Button type
