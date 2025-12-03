@@ -6,6 +6,18 @@ This is a library that contains WLED API types for Rust.
 
 Please help test this crate. I am running WLED 0.15, so this is what this is compatible with.
 
+## Plan
+
+The plan is to make this crate as easy usable as possible, but not implementing any networking code.
+Users should bring their own [reqwest](https://docs.rs/reqwest) or whatever they want to work with.
+
+TODOS:
+
+- [ ] `insta` based JSON payload format snapshot tests
+- [ ] Making things `pub` that are not `pub` yet
+- [ ] Exposing convenience functionality
+- [ ] What would you like to have?
+
 ## License
 
 This library is based on code from
