@@ -1,9 +1,10 @@
 use serde;
-use serde::{Serialize, Deserialize};
-use serde_repr::{Deserialize_repr, Serialize_repr};
+use serde::Deserialize;
+use serde::Serialize;
+use serde_repr::Deserialize_repr;
+use serde_repr::Serialize_repr;
+
 use crate::structures::none_function;
-
-
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -58,7 +59,6 @@ pub struct Sync {
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Recv {
-
     /// apply brightness from incoming notifications
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default = "none_function")]
@@ -193,7 +193,6 @@ pub struct Live {
     #[serde(default = "none_function")]
     pub offset: Option<u32>,
 }
-
 
 /// Dmx setting found in 'cfg. ...live.dmx', not the root 'cfg.dmx'
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -394,7 +393,6 @@ pub struct Ntp {
     pub lt: Option<f64>,
 }
 
-
 /// DMX modes
 #[allow(non_camel_case_types)]
 #[derive(Serialize_repr, Deserialize_repr, PartialEq, Debug, Clone)]
@@ -434,7 +432,6 @@ pub enum DmxMode {
     RSVD5,
     /// Reserved to keep some semblance of backwards compatibility when new WLED versions come out with more Night Light modes
     RSVD6,
-
 }
 
 /// Time zone IDs
@@ -471,5 +468,5 @@ pub enum TimeZoneId {
     TZ_RSVD4,
     TZ_RSVD5,
     TZ_RSVD6,
-    TZ_INIT = 255
+    TZ_INIT = 255,
 }

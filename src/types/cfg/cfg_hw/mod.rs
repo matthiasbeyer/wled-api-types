@@ -1,18 +1,18 @@
 use serde;
-use serde::{Serialize, Deserialize};
-use serde_repr::{Deserialize_repr, Serialize_repr};
+use serde::Deserialize;
+use serde::Serialize;
+use serde_repr::Deserialize_repr;
+use serde_repr::Serialize_repr;
+
 use crate::structures::cfg::cfg_hw::cfg_hw_led::Led;
 use crate::structures::none_function;
 
-
 pub mod cfg_hw_led;
-
 
 /// Hardware info
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Hw {
-
     /// Led info
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default = "none_function")]
@@ -50,11 +50,9 @@ pub struct Hw {
     pub if_field: Option<If>,
 }
 
-
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Btn {
-
     /// just information about max number of buttons (not actually used)
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default = "none_function")]
@@ -95,13 +93,9 @@ pub struct Relay {
     pub rev: Option<bool>,
 }
 
-
-
-
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorOrderMap {
-
     /// Probably the start index?
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default = "none_function")]
@@ -123,7 +117,6 @@ pub struct ColorOrderMap {
     pub order: Option<u8>,
 }
 
-
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ButtonMacros {
@@ -144,14 +137,11 @@ pub struct ButtonMacros {
     #[serde(default = "none_function")]
     #[serde(rename = "2")]
     pub macro_double_press: Option<u8>,
-
 }
-
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Ir {
-
     /// Pin for this sensor. presumably fucking explodes if negative
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default = "none_function")]
@@ -169,7 +159,6 @@ pub struct Ir {
     pub sel: Option<bool>,
 }
 
-
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct If {
@@ -186,11 +175,9 @@ pub struct If {
     pub spi_pin: Option<[i8; 3]>,
 }
 
-
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct In3 {
-
     /// Button type
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default = "none_function")]
@@ -207,8 +194,6 @@ pub struct In3 {
     #[serde(default = "none_function")]
     pub macros: Option<ButtonMacros>,
 }
-
-
 
 /// Various types
 #[allow(non_camel_case_types)]
@@ -245,8 +230,4 @@ pub enum ButtonType {
     RSVD5,
     /// Reserved to keep some semblance of backwards compatibility when new WLED versions come out with more AP behaviours
     RSVD6,
-
 }
-
-
-

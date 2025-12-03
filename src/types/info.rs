@@ -1,9 +1,11 @@
 use serde;
-use serde::{Serialize, Deserialize};
-use serde_repr::{Deserialize_repr, Serialize_repr};
+use serde::Deserialize;
+use serde::Serialize;
+use serde_repr::Deserialize_repr;
+use serde_repr::Serialize_repr;
+
 use crate::errors::WledJsonApiError;
 use crate::structures::none_function;
-
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -233,10 +235,10 @@ pub struct Info {
     pub ip: Option<String>,
 }
 
-impl TryFrom<&str> for Info{
+impl TryFrom<&str> for Info {
     type Error = WledJsonApiError;
     fn try_from(str_in: &str) -> Result<Info, WledJsonApiError> {
-        serde_json::from_str(str_in).map_err(|e| {WledJsonApiError::SerdeError(e)})
+        serde_json::from_str(str_in).map_err(|e| WledJsonApiError::SerdeError(e))
     }
 }
 
@@ -405,7 +407,6 @@ pub struct MatrixDims {
     #[serde(default = "none_function")]
     pub h: Option<u16>,
 }
-
 
 ///     NOT TO BE CONFUSED WITH LightCapability.
 ///     this is a bitmap of 3 basic capabilities

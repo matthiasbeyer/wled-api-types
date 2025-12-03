@@ -1,13 +1,13 @@
 use serde;
-use serde::{Serialize, Deserialize};
-use crate::structures::none_function;
+use serde::Deserialize;
+use serde::Serialize;
 use serde_aux_ext::field_attributes::deserialize_option_bool_from_anything;
 
+use crate::structures::none_function;
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Timers {
-
     /// Countdown
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default = "none_function")]
@@ -22,7 +22,6 @@ pub struct Timers {
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Cntdwn {
-
     /// The time that the countdown is counting down towards.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default = "none_function")]
@@ -92,7 +91,6 @@ pub struct Ins {
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct MonthDay {
-
     /// the month (actually 4 bits, but cope)
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default = "none_function")]

@@ -1,8 +1,9 @@
 use serde;
-use serde::{Serialize, Deserialize};
+use serde::Deserialize;
+use serde::Serialize;
+
 use crate::errors::WledJsonApiError;
 use crate::structures::none_function;
-
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -93,22 +94,19 @@ pub struct State {
     pub seg: Option<Vec<Seg>>,
 }
 
-
-impl TryInto<String> for &State{
+impl TryInto<String> for &State {
     type Error = WledJsonApiError;
     fn try_into(self) -> Result<String, WledJsonApiError> {
-        serde_json::to_string(self).map_err(|e| {WledJsonApiError::SerdeError(e)})
+        serde_json::to_string(self).map_err(|e| WledJsonApiError::SerdeError(e))
     }
 }
 
-impl TryFrom<&str> for State{
+impl TryFrom<&str> for State {
     type Error = WledJsonApiError;
     fn try_from(str_in: &str) -> Result<State, WledJsonApiError> {
-        serde_json::from_str(str_in).map_err(|e| {WledJsonApiError::SerdeError(e)})
+        serde_json::from_str(str_in).map_err(|e| WledJsonApiError::SerdeError(e))
     }
 }
-
-
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -144,11 +142,9 @@ pub struct Nl {
     pub rem: Option<i16>,
 }
 
-
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Udpn {
-
     /// Send WLED broadcast (UDP sync) packet on state change
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default = "none_function")]
@@ -329,9 +325,6 @@ pub struct Seg {
     pub m12: Option<u8>,
 }
 
-
-
-
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Playlist {
@@ -361,7 +354,6 @@ pub struct Playlist {
     pub end: Option<u8>,
 }
 
-
 #[cfg(test)]
 mod tests {
     use crate::structures::state::State;
@@ -374,7 +366,5 @@ mod tests {
         println!("State object: {:?}", a);
         let b: String = a.try_into().unwrap();
         println!("converted object: {:?}", b);
-
-
     }
 }

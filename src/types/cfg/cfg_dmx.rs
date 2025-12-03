@@ -1,7 +1,8 @@
 use serde;
-use serde::{Serialize, Deserialize};
-use crate::structures::none_function;
+use serde::Deserialize;
+use serde::Serialize;
 
+use crate::structures::none_function;
 
 /// only included in some WLED builds
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]

@@ -1,11 +1,10 @@
 use serde;
-use serde::{Serialize, Deserialize};
-use serde_repr::{Deserialize_repr, Serialize_repr};
+use serde::Deserialize;
+use serde::Serialize;
+use serde_repr::Deserialize_repr;
+use serde_repr::Serialize_repr;
+
 use crate::structures::none_function;
-
-
-
-
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -91,7 +90,6 @@ pub struct Tr {
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Nl {
-
     /// see struct documentation
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default = "none_function")]
@@ -113,9 +111,6 @@ pub struct Nl {
     #[serde(rename = "macro")]
     pub macro_field: Option<u8>,
 }
-
-
-
 
 /// Modes for night light
 #[allow(non_camel_case_types)]
@@ -142,5 +137,4 @@ pub enum NightLightMode {
     RSVD5,
     /// Reserved to keep some semblance of backwards compatibility when new WLED versions come out with more Night Light modes
     RSVD6,
-
 }

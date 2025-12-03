@@ -1,21 +1,19 @@
 use serde;
-use serde::{Serialize, Deserialize};
-use crate::errors::WledJsonApiError;
+use serde::Deserialize;
+use serde::Serialize;
 
+use crate::errors::WledJsonApiError;
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Palettes(Vec<String>);
 
-
-impl TryFrom<&str> for Palettes{
+impl TryFrom<&str> for Palettes {
     type Error = WledJsonApiError;
     fn try_from(str_in: &str) -> Result<Palettes, WledJsonApiError> {
-        serde_json::from_str(str_in).map_err(|e| {WledJsonApiError::SerdeError(e)})
+        serde_json::from_str(str_in).map_err(|e| WledJsonApiError::SerdeError(e))
     }
 }
-
-
 
 #[cfg(test)]
 mod tests {
@@ -35,7 +33,5 @@ mod tests {
 "Candy2"
 ]"#).unwrap();
         println!("{:?}", a);
-
     }
 }
-

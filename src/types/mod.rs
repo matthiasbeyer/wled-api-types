@@ -1,15 +1,13 @@
-pub mod state;
-pub mod info;
-pub mod palettes;
-pub mod effects;
 pub mod cfg;
-pub mod state_info;
-pub mod nodes;
-pub mod net;
+pub mod effects;
+pub mod info;
 pub mod live;
+pub mod net;
+pub mod nodes;
+pub mod palettes;
+pub mod state;
+pub mod state_info;
 
-
-
-pub fn none_function<T>() -> Option<T>{
+pub fn none_function<T>() -> Option<T> {
     None
 }

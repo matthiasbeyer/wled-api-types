@@ -1,7 +1,8 @@
 use serde;
-use serde::{Serialize, Deserialize};
-use crate::structures::none_function;
+use serde::Deserialize;
+use serde::Serialize;
 
+use crate::structures::none_function;
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

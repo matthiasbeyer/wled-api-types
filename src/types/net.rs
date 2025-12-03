@@ -1,10 +1,11 @@
 use serde;
-use serde::{Serialize, Deserialize};
-use serde_repr::{Deserialize_repr, Serialize_repr};
+use serde::Deserialize;
+use serde::Serialize;
+use serde_repr::Deserialize_repr;
+use serde_repr::Serialize_repr;
+
 use crate::errors::WledJsonApiError;
 use crate::structures::none_function;
-
-
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -15,10 +16,10 @@ pub struct Net {
     pub networks: Option<Vec<Network>>,
 }
 
-impl TryFrom<&str> for Net{
+impl TryFrom<&str> for Net {
     type Error = WledJsonApiError;
     fn try_from(str_in: &str) -> Result<Net, WledJsonApiError> {
-        serde_json::from_str(str_in).map_err(|e| {WledJsonApiError::SerdeError(e)})
+        serde_json::from_str(str_in).map_err(|e| WledJsonApiError::SerdeError(e))
     }
 }
 
@@ -50,7 +51,6 @@ pub struct Network {
     #[serde(default = "none_function")]
     pub enc: Option<ApBehaviourEnum>,
 }
-
 
 /// words do not begin to explain how hard this was to find.
 /// its buried in the esp core arduino framework.

@@ -1,10 +1,10 @@
 use serde;
-use serde::{Serialize, Deserialize};
-use serde_repr::{Deserialize_repr, Serialize_repr};
+use serde::Deserialize;
+use serde::Serialize;
+use serde_repr::Deserialize_repr;
+use serde_repr::Serialize_repr;
+
 use crate::structures::none_function;
-
-
-
 
 /// Information about the access point that the ESP hosts when enabled, or when connecting to other AP fails
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -41,8 +41,6 @@ pub struct Ap {
     pub ip: Option<[u8; 4]>,
 }
 
-
-
 #[derive(Serialize_repr, Deserialize_repr, PartialEq, Debug, Clone)]
 #[repr(u8)]
 pub enum ApBehaviourEnum {
@@ -66,5 +64,4 @@ pub enum ApBehaviourEnum {
     RSVD5,
     /// Reserved to keep some semblance of backwards compatibility when new WLED versions come out with more AP behaviours
     RSVD6,
-
 }

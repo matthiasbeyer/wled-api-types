@@ -1,10 +1,10 @@
 use serde;
-use serde::{Serialize, Deserialize};
-use serde_repr::{Deserialize_repr, Serialize_repr};
+use serde::Deserialize;
+use serde::Serialize;
+use serde_repr::Deserialize_repr;
+use serde_repr::Serialize_repr;
+
 use crate::structures::none_function;
-
-
-
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -19,8 +19,6 @@ pub struct Eth {
     #[serde(default = "none_function")]
     pub pin: Option<Vec<u32>>,
 }
-
-
 
 /// Constants defined for Ethernet types
 #[derive(Serialize_repr, Deserialize_repr, PartialEq, Debug, Clone)]
@@ -53,5 +51,4 @@ pub enum EthType {
     RSVD7,
     /// Reserved to keep some semblance of backwards compatibility when new WLED versions come out with more ethernet types
     RSVD8,
-
 }

@@ -1,8 +1,10 @@
 use serde;
-use serde::{Serialize, Deserialize};
-use serde_repr::{Deserialize_repr, Serialize_repr};
-use crate::structures::none_function;
+use serde::Deserialize;
+use serde::Serialize;
+use serde_repr::Deserialize_repr;
+use serde_repr::Serialize_repr;
 
+use crate::structures::none_function;
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -63,11 +65,9 @@ pub struct Led {
     pub ins: Option<Vec<PhysicalWledBusInfo>>,
 }
 
-
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PhysicalWledBusInfo {
-
     /// start ig?
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default = "none_function")]
@@ -121,7 +121,6 @@ pub struct PhysicalWledBusInfo {
     pub freq: Option<u16>,
 }
 
-
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Matrix {
@@ -135,7 +134,6 @@ pub struct Matrix {
     #[serde(default = "none_function")]
     pub panels: Option<Vec<Panel>>,
 }
-
 
 #[derive(Default, Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -179,10 +177,7 @@ pub struct Panel {
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default = "none_function")]
     pub w: Option<u8>,
-
 }
-
-
 
 ///     Light capability byte 0bRCCCTTTT
 ///     bits 0/1/2/3: specifies a type of LED driver. A single "driver" may have different chip models but must have the same protocol/behavior
@@ -205,7 +200,6 @@ pub enum LightCapability {
     TYPE_RESERVED = 1,
 
     //Digital types (data pin only) (16-31)
-
     ///white-only chips (1 channel per IC) (unused)
     TYPE_WS2812_1CH = 18,
     ///white-only chips (3 channels per IC)
@@ -232,7 +226,6 @@ pub enum LightCapability {
     TYPE_TM1814 = 31,
 
     //"Analog" types (PWM) (32-47)
-
     ///binary output (relays etc.)
     TYPE_ONOFF = 40,
     ///single channel PWM. Uses value of brightest RGBW channel
@@ -247,8 +240,6 @@ pub enum LightCapability {
     TYPE_ANALOG_5CH = 45,
 
     // Digital types (data + clock / SPI) (48-63)
-
-
     TYPE_WS2801 = 50,
 
     TYPE_APA102 = 51,
@@ -260,7 +251,6 @@ pub enum LightCapability {
     TYPE_LPD6803 = 54,
 
     //Network types (master broadcast) (80-95)
-
     ///network DDP RGB bus (master broadcast bus)
     TYPE_NET_DDP_RGB = 80,
     ///network E131 RGB bus (master broadcast bus, unused)
@@ -286,5 +276,4 @@ pub enum LightCapability {
     RSVD7,
     /// Reserved to keep some semblance of backwards compatibility when new WLED versions come out with more ethernet types
     RSVD8,
-
 }
