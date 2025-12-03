@@ -2,6 +2,11 @@
 name = "wled-api-types"
 version = "0.1.0"
 edition = "2024"
+license = "MPL-2.0"
+keywords = ["protocol", "json", "pixel", "wled", "api"]
+categories = ["network-programming", "api-bindings"]
+description = "WLED JSON API types"
+repository = "https://github.com/matthiasbeyer/wled-api-types"
 
 [dependencies]
 serde = "1"
