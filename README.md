@@ -18,6 +18,18 @@ TODOS:
 - [ ] Exposing convenience functionality
 - [ ] What would you like to have?
 
+## Contributing
+
+Yes please!
+
+In [patches](https://git-send-email.io) or via PRs on
+[codeberg](https://codeberg.org/matthiasbeyer/wled-api-types) or
+[github](https://github.com/matthiasbeyer/wled-api-types).
+
+You agree to the
+[Developer Certificate of Origin](https://developercertificate.org/) and thus
+the license of the project.
+
 ## License
 
 This library is based on code from
