@@ -1,5 +1,3 @@
-use serde_aux_ext::field_attributes::deserialize_option_bool_from_anything;
-
 use crate::types::none_function;
 
 #[derive(Default, Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -53,7 +51,7 @@ pub struct Goal {
 #[serde(rename_all = "camelCase")]
 pub struct Ins {
     /// enabled?
-    #[serde(deserialize_with = "deserialize_option_bool_from_anything")]
+    #[serde(deserialize_with = "crate::util::deserialize_option_bool_from_anything")]
     #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default = "none_function")]
     pub en: Option<bool>,

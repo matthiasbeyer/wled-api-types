@@ -12,4 +12,3 @@ repository = "https://github.com/matthiasbeyer/wled-api-types"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1" }
 serde_repr = { version = "0.1" }
-serde-aux-ext = { version = "0.2" }

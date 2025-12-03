@@ -49,15 +49,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "serde-aux-ext"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f023eaec79c95852ae0ce2ba282b6afb20bae7d40d762121893572d50c39c0ad"
-dependencies = [
- "serde",
-]
-
-[[package]]
 name = "serde_core"
 version = "1.0.228"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -123,7 +114,6 @@ name = "wled-api-types"
 version = "0.1.0"
 dependencies = [
  "serde",
- "serde-aux-ext",
  "serde_json",
  "serde_repr",
 ]
