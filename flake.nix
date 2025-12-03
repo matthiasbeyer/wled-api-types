@@ -8,6 +8,10 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -84,6 +88,15 @@
           exec "${unstableRustTarget}/bin/rustfmt" "$@"
         '';
 
+        formatting =
+          let
+            treefmtEval = inputs.treefmt-nix.lib.evalModule pkgs ./nix/treefmt.nix;
+          in
+          {
+            formatter = treefmtEval.config.build.wrapper;
+            check = treefmtEval.config.build.check src;
+          };
+
         buildInputs = [ ];
         nativeBuildInputs = [ ];
 
@@ -105,6 +118,8 @@
 
       in
       rec {
+        inherit (formatting) formatter;
+
         checks = {
           inherit wledtypes;
 
